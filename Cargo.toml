@@ -3,7 +3,7 @@ name = "tightwire"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-only"
-description = "Hairline: low-latency universal Windows audio driver, compatible with ASIO hosts"
+description = "Low-latency universal Windows audio driver, compatible with ASIO hosts"
 
 [lib]
 name = "tightwire"
