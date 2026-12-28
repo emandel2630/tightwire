@@ -3,7 +3,7 @@
 //! All drivers run in one process, interleaved, against one continuously open output observer.
 //! Plays quiet noise on every output and correlates it with every input.
 mod observe;
-use fastaudio::abi::*;
+use tightwire::abi::*;
 use observe::*;
 use std::cell::UnsafeCell;
 use std::ffi::c_void;

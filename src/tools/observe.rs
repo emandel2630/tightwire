@@ -7,7 +7,7 @@ use std::time::{Duration, Instant};
 pub struct Obs { pub x: Vec<f32>, pub t: Vec<(Instant, i64)> }
 pub static OBS: std::sync::Mutex<Option<Obs>> = std::sync::Mutex::new(None);
 pub fn observe(ready: std::sync::mpsc::Sender<bool>) {
-    use fastaudio::ks::*;
+    use tightwire::ks::*;
     let open = || -> Option<(Filter, Pin)> {
         let f = Filter::open(&filters().into_iter().find(|f| f.realtime && f.path_str().ends_with(if std::env::var_os("STEREO_MIX").is_none() { "rearlineoutwavesst" } else { "rtstereomixwave" }))?.path).ok()?;
         let mut p = Pin::create(&f, if std::env::var_os("STEREO_MIX").is_none() { 3 } else { 0 }, false, Format { rate: 48000, channels: 2, container: 32, valid: 24, float: false }).ok()?;

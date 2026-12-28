@@ -103,7 +103,7 @@ impl Transport {
                 ring += tick;
             }
         }
-        if std::env::var_os("FASTAUDIO_DEBUG").is_some() { eprintln!("open: render {:?} ring {:?} fetch {fetch}", render.map(|r| (r.pin, r.format)), rp.as_ref().map(|p| p.buf_bytes / p.format.frame_bytes())); }
+        if std::env::var_os("TIGHTWIRE_DEBUG").is_some() { eprintln!("open: render {:?} ring {:?} fetch {fetch}", render.map(|r| (r.pin, r.format)), rp.as_ref().map(|p| p.buf_bytes / p.format.frame_bytes())); }
         let mut cp = None;
         if let (Some(c), Some(i)) = (capture, ci) {
             // Capture latency does not depend on ring size, so leave room for a late wake-up.
@@ -121,7 +121,7 @@ impl Transport {
 
     pub fn start<C: Client + 'static>(self, client: C, shared: Arc<Shared>) -> Result<JoinHandle<()>, KsError> {
         let (tx, rx) = mpsc::channel();
-        let h = std::thread::Builder::new().name("fastaudio-rt".into()).spawn(move || {
+        let h = std::thread::Builder::new().name("tightwire-rt".into()).spawn(move || {
             unsafe {
                 let mut i = 0;
                 match AvSetMmThreadCharacteristicsW(w!("Pro Audio"), &mut i) {
@@ -131,7 +131,7 @@ impl Transport {
             }
             let mut client = client;
             let r = self.run(&mut client, &shared, &tx);
-            if std::env::var_os("FASTAUDIO_DEBUG").is_some() { eprintln!("engine: {r:?} glitches={} callbacks={} lead={} max_host_us={}", shared.glitches.load(Relaxed), shared.callbacks.load(Relaxed), shared.lead.load(Relaxed), shared.max_host_us.load(Relaxed)); }
+            if std::env::var_os("TIGHTWIRE_DEBUG").is_some() { eprintln!("engine: {r:?} glitches={} callbacks={} lead={} max_host_us={}", shared.glitches.load(Relaxed), shared.callbacks.load(Relaxed), shared.lead.load(Relaxed), shared.max_host_us.load(Relaxed)); }
             if r.is_err() { shared.dead.store(true, Release); }
         }).map_err(|_| KsError { what: "spawn", code: 8 })?;
         match rx.recv() {

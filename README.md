@@ -1,6 +1,7 @@
-# Fast Audio Driver
+# Tightwire
 
-A low-latency Windows audio driver for ASIO hosts, written in Rust. It runs inside the host and
+A low-latency Windows audio driver for ASIO hosts, written in Rust. The name is how it works: it
+writes audio only just ahead of the point where the hardware reads. It runs inside the host and
 writes straight into the sound card's DMA buffer through kernel streaming (WaveRT).
 Early version: tested on one PC (Realtek codec behind Intel SST), and not yet inside a DAW.
 
@@ -11,7 +12,7 @@ Early version: tested on one PC (Realtek codec behind Intel SST), and not yet in
 Then run `install.ps1` in PowerShell (asks for admin). `install.ps1 -Uninstall` removes it.
 
 ## Settings
-`%APPDATA%\fast-audio-driver.ini`:
+`%APPDATA%\tightwire.ini`:
 
     mode=fast      ; polls the hardware: lowest latency, uses one CPU core. Default: balanced
     buffer=48      ; preferred size, 32-2048 in steps of 16. Default: 64

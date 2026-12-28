@@ -14,7 +14,7 @@ use windows::core::{GUID, HRESULT};
 use windows::Win32::Foundation::{E_NOINTERFACE, E_POINTER, S_OK};
 
 pub const CLSID: GUID = GUID::from_u128(0x5b0f7a52_3c1e_4d0b_9e6f_2a7c41d8e913);
-pub const NAME: &str = "Fast Audio Driver";
+pub const NAME: &str = "Tightwire";
 const IUNKNOWN: GUID = GUID::from_u128(0x00000000_0000_0000_C000_000000000046);
 pub static OBJECTS: AtomicU32 = AtomicU32::new(0);
 const MIN: i32 = 32;

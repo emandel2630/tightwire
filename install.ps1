@@ -5,12 +5,12 @@ $admin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdenti
 $src = $PSScriptRoot
 if (-not $admin) {
     # Copy to a local folder first: an elevated process may not see \\wsl$ paths.
-    $tmp = Join-Path $env:TEMP 'fast-audio-driver-setup'
+    $tmp = Join-Path $env:TEMP 'tightwire-setup'
     New-Item -ItemType Directory -Force $tmp | Out-Null
     Copy-Item "$src\install.ps1" $tmp -Force
     if (-not $Uninstall) {
-        Copy-Item "$src\target\x86_64-pc-windows-msvc\release\fastaudio.dll" "$tmp\fastaudio64.dll" -Force
-        Copy-Item "$src\target\i686-pc-windows-msvc\release\fastaudio.dll" "$tmp\fastaudio32.dll" -Force
+        Copy-Item "$src\target\x86_64-pc-windows-msvc\release\tightwire.dll" "$tmp\tightwire64.dll" -Force
+        Copy-Item "$src\target\i686-pc-windows-msvc\release\tightwire.dll" "$tmp\tightwire32.dll" -Force
     }
     $a = "-NoProfile -ExecutionPolicy Bypass -File `"$tmp\install.ps1`""
     if ($Uninstall) { $a += ' -Uninstall' }
@@ -18,8 +18,8 @@ if (-not $admin) {
     if ($p.ExitCode -ne 0) { throw "Setup failed with exit code $($p.ExitCode)" }
     Write-Host 'Done.'; exit 0
 }
-$dst = Join-Path $env:ProgramFiles 'Fast Audio Driver'
-$pairs = @(@("$env:windir\System32\regsvr32.exe", 'fastaudio64.dll'), @("$env:windir\SysWOW64\regsvr32.exe", 'fastaudio32.dll'))
+$dst = Join-Path $env:ProgramFiles 'Tightwire'
+$pairs = @(@("$env:windir\System32\regsvr32.exe", 'tightwire64.dll'), @("$env:windir\SysWOW64\regsvr32.exe", 'tightwire32.dll'))
 if (-not $Uninstall) { New-Item -ItemType Directory -Force $dst | Out-Null }
 foreach ($x in $pairs) {
     $dll = Join-Path $dst $x[1]

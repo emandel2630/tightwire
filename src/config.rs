@@ -1,5 +1,5 @@
-//! User settings: `%APPDATA%\fast-audio-driver.ini`, lines of `key=value`.
-//! `FASTAUDIO_<KEY>` environment variables override the file.
+//! User settings: `%APPDATA%\tightwire.ini`, lines of `key=value`.
+//! `TIGHTWIRE_<KEY>` environment variables override the file.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Config {
     /// Poll the hardware continuously: lowest latency, but uses one CPU core while streaming.
@@ -15,8 +15,8 @@ fn parse(text: &str, env: impl Fn(&str) -> Option<String>) -> Config {
     }
 }
 pub fn load() -> Config {
-    let text = std::env::var_os("APPDATA").and_then(|d| std::fs::read_to_string(std::path::Path::new(&d).join("fast-audio-driver.ini")).ok()).unwrap_or_default();
-    parse(&text, |k| std::env::var(format!("FASTAUDIO_{}", k.to_uppercase())).ok())
+    let text = std::env::var_os("APPDATA").and_then(|d| std::fs::read_to_string(std::path::Path::new(&d).join("tightwire.ini")).ok()).unwrap_or_default();
+    parse(&text, |k| std::env::var(format!("TIGHTWIRE_{}", k.to_uppercase())).ok())
 }
 #[cfg(test)]
 mod tests {

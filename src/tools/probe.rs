@@ -1,5 +1,5 @@
 //! Prints what each audio pin accepts, and how it behaves while streaming silence.
-use fastaudio::ks::*;
+use tightwire::ks::*;
 use std::time::{Duration, Instant};
 use windows::Win32::System::Threading::*;
 

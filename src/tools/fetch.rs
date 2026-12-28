@@ -2,7 +2,7 @@
 //! Ring frame p always holds noise(p). Each step writes it only `lead` frames early; once that
 //! is too late, the hardware plays the previous lap, noise(p - ring), which the observer sees.
 mod observe;
-use fastaudio::ks::*;
+use tightwire::ks::*;
 use observe::*;
 use std::time::{Duration, Instant};
 use windows::Win32::System::Threading::*;

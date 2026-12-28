@@ -1,7 +1,7 @@
 //! Digital round-trip experiment: render noise, capture it back, report latency and glitches.
 //! loopback <render-substr> <render-pin> <capture-substr> <capture-pin> <level_db> cfg...
 //! cfg = block:ring:lead:wake   (frames; wake = ev | tm)
-use fastaudio::ks::*;
+use tightwire::ks::*;
 use std::time::Instant;
 use windows::Win32::Foundation::HANDLE;
 use windows::Win32::System::Threading::*;
